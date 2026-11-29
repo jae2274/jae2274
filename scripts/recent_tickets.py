@@ -112,26 +112,19 @@ def shorten(title: str) -> str:
     return title if len(title) <= TITLE_MAX else title[: TITLE_MAX - 1].rstrip() + "…"
 
 
-def render(rows: list[tuple[Ticket, list[PullRequest]]], checked_at: datetime) -> str:
-    """표와, 그 아래에 마지막으로 확인한 시각 한 줄.
-
-    확인한 시각은 표가 바뀌지 않아도 실행할 때마다 달라진다.
-    표가 언제 바뀌었는지는 행의 완료 날짜로 알 수 있으므로 따로 적지 않는다.
-    """
+def render(rows: list[tuple[Ticket, list[PullRequest]]]) -> str:
     lines: list[str] = ["| 완료 | 작업 | PR |", "|---|---|---|"]
     for ticket, pulls in rows:
         closed: str = ticket.closed_at.astimezone(KST).strftime("%Y-%m-%d")
         work: str = f"[{cell(shorten(ticket.title))}]({ticket.url})"
         prs: str = "<br>".join(f"[{pull.label}]({pull.url})" for pull in pulls)
         lines.append(f"| {closed} | {work} | {prs} |")
-    checked: str = checked_at.astimezone(KST).strftime("%Y-%m-%d %H:%M")
-    lines += ["", f"마지막 확인: {checked} (KST)"]
     return "\n".join(lines)
 
 
-def replace_block(readme: str, block: str) -> str:
+def replace_block(readme: str, table: str) -> str:
     if readme.count(MARK_START) != 1 or readme.count(MARK_END) != 1:
         raise SystemExit(f"README에 표식 주석이 하나씩 있어야 한다: {MARK_START} … {MARK_END}")
     head, rest = readme.split(MARK_START)
     _, tail = rest.split(MARK_END)
-    return f"{head}{MARK_START}\n{block}\n{MARK_END}{tail}"
+    return f"{head}{MARK_START}\n{table}\n{MARK_END}{tail}"

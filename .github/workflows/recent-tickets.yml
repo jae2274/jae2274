@@ -16,6 +16,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: 임시 — 상태 배지 확인용으로 일부러 실패한다
+        run: exit 1
+
       - uses: actions/checkout@v4
 
       - name: README의 표를 다시 쓴다
