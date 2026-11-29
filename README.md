@@ -11,17 +11,16 @@ Go로 개발했고, AWS EKS에서 운영하다가 홈랩 Kubernetes로 옮겼습
 - 서비스: https://careerhub.jyo-liar.com/
 - 저장소: https://github.com/jyoliar-careerhub
 
-## 홈랩 운영
+## 작업 도구
 
-홈랩과 커리어허브의 작업은 GitHub Issues · Projects로 추적하고, 결정의 이유는 ADR로 남깁니다.
-이 체계를 AI agent와 함께 쓰도록 만든 저장소가 `ops-workflow`입니다.
+커리어허브 개발과 홈랩 운영에 쓰는 결정 기록, 작업 티켓, AI agent 하네스를 모아 둔 곳입니다.
+결정의 이유는 ADR로 남기고, 모든 작업은 티켓으로 추적합니다.
 
-- 작업 현황(GitHub Projects): https://github.com/orgs/jyoliar-lab/projects/1/views/3
 - 저장소: https://github.com/jyoliar-lab
 
-## 최근 완료한 작업
+### 작업 현황
 
-`jyoliar-lab/ops-workflow`에서 완료한 Task · Bug 중 최근 3건입니다.
+최근에 완료한 작업(Task · Bug) 3건입니다.
 매일 06:00(KST)경 자동으로 갱신됩니다.
 
 <!-- recent-tickets:start -->
@@ -31,5 +30,7 @@ Go로 개발했고, AWS EKS에서 운영하다가 홈랩 Kubernetes로 옮겼습
 | 2026-11-13 | [stg secrets와 Zitadel — 전용 인스턴스 배치와 구성 선언](https://github.com/jyoliar-lab/ops-workflow/issues/170) | [jyoliar-k8s#75](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/75)<br>[jyoliar-k8s#76](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/76) |
 | 2026-11-13 | [Zitadel 구성 선언을 base로 — 환경값은 overlay pat…](https://github.com/jyoliar-lab/ops-workflow/issues/174) | [jyoliar-k8s#74](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/74) |
 <!-- recent-tickets:end -->
+
+전체 현황은 [GitHub Projects](https://github.com/orgs/jyoliar-lab/projects/1/views/3)에서 볼 수 있습니다.
 
 [![갱신 상태](https://github.com/jae2274/jae2274/actions/workflows/recent-tickets.yml/badge.svg)](https://github.com/jae2274/jae2274/actions/workflows/recent-tickets.yml)
