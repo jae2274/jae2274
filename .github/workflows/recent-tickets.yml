@@ -3,6 +3,7 @@ name: 최근 완료한 작업 갱신
 on:
   schedule:
     - cron: "0 21 * * *" # 매일 06:00 KST
+  workflow_dispatch: # Actions 탭이나 gh workflow run으로 바로 돌린다
 
 permissions:
   contents: write
