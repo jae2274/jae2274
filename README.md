@@ -26,9 +26,9 @@ Go로 개발했고, AWS EKS에서 운영하다가 홈랩 Kubernetes로 옮겼습
 <!-- recent-tickets:start -->
 | 완료 | 작업 | PR |
 |---|---|---|
+| 2026-12-02 | [careerhub-web stg 배포 — base 신설·stg over…](https://github.com/jyoliar-lab/ops-workflow/issues/172) | [jyoliar-k8s#78](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/78)<br>[jyoliar-k8s#79](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/79) |
 | 2026-11-13 | [stg 백엔드 apps — base의 신 세대(OIDC) 전환과 stg…](https://github.com/jyoliar-lab/ops-workflow/issues/171) | [jyoliar-k8s#77](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/77) |
 | 2026-11-13 | [stg secrets와 Zitadel — 전용 인스턴스 배치와 구성 선언](https://github.com/jyoliar-lab/ops-workflow/issues/170) | [jyoliar-k8s#75](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/75)<br>[jyoliar-k8s#76](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/76) |
-| 2026-11-13 | [Zitadel 구성 선언을 base로 — 환경값은 overlay pat…](https://github.com/jyoliar-lab/ops-workflow/issues/174) | [jyoliar-k8s#74](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/74) |
 <!-- recent-tickets:end -->
 
 전체 현황은 [GitHub Projects](https://github.com/orgs/jyoliar-lab/projects/1/views/3)에서 볼 수 있습니다.
