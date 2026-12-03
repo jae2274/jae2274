@@ -26,9 +26,9 @@ Go로 개발했고, AWS EKS에서 운영하다가 홈랩 Kubernetes로 옮겼습
 <!-- recent-tickets:start -->
 | 완료 | 작업 | PR |
 |---|---|---|
-| 2026-12-02 | [careerhub-web stg 배포 — base 신설·stg over…](https://github.com/jyoliar-lab/ops-workflow/issues/172) | [jyoliar-k8s#78](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/78)<br>[jyoliar-k8s#79](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/79) |
-| 2026-11-13 | [stg 백엔드 apps — base의 신 세대(OIDC) 전환과 stg…](https://github.com/jyoliar-lab/ops-workflow/issues/171) | [jyoliar-k8s#77](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/77) |
-| 2026-11-13 | [stg secrets와 Zitadel — 전용 인스턴스 배치와 구성 선언](https://github.com/jyoliar-lab/ops-workflow/issues/170) | [jyoliar-k8s#75](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/75)<br>[jyoliar-k8s#76](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/76) |
+| 2026-12-03 | [posting-provider: gRPC proto 사본 제거 — po…](https://github.com/jyoliar-lab/ops-workflow/issues/35) | [jyoliar-k8s#82](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/82) |
+| 2026-12-03 | [review-crawler: gRPC proto 사본 제거 — revi…](https://github.com/jyoliar-lab/ops-workflow/issues/37) | [jyoliar-k8s#81](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/81) |
+| 2026-12-03 | [posting-skillscanner: gRPC proto 사본 제거…](https://github.com/jyoliar-lab/ops-workflow/issues/36) | [careerhub-posting-skillscanner#1](https://github.com/jyoliar-careerhub/careerhub-posting-skillscanner/pull/1)<br>[jyoliar-k8s#80](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/80) |
 <!-- recent-tickets:end -->
 
 전체 현황은 [GitHub Projects](https://github.com/orgs/jyoliar-lab/projects/1/views/3)에서 볼 수 있습니다.
