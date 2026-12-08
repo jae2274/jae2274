@@ -21,6 +21,7 @@ Go로 개발했고, AWS EKS에서 운영하다가 홈랩 Kubernetes로 옮겼습
 ### 작업 현황
 
 최근에 완료한 작업(Task · Bug) 3건입니다.
+비공개 저장소의 PR은 공개 대상에서 제외됩니다.
 매일 06:00(KST)경 자동으로 갱신됩니다.
 
 <!-- recent-tickets:start -->
