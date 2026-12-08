@@ -21,6 +21,9 @@ jobs:
       - name: README의 표를 다시 쓴다
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # 저장소 변수(Settings → Secrets and variables → Actions → Variables). 없으면 기본값을 쓴다
+          RECENT_TICKETS_LIMIT: ${{ vars.RECENT_TICKETS_LIMIT }} # 표의 건수. 기본 3
+          RECENT_TICKETS_TITLE_MAX: ${{ vars.RECENT_TICKETS_TITLE_MAX }} # 제목을 자르는 길이. 기본 40
         run: python3 scripts/main.py
 
       - name: 바뀌었으면 커밋한다

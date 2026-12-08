@@ -20,16 +20,16 @@ Go로 개발했고, AWS EKS에서 운영하다가 홈랩 Kubernetes로 옮겼습
 
 ### 작업 현황
 
-최근에 완료한 작업(Task · Bug) 3건입니다.\
+최근에 완료한 작업(Task · Bug)입니다.\
 비공개 저장소의 PR은 공개 대상에서 제외됩니다.\
 매일 06:00(KST)경 자동으로 갱신됩니다.
 
 <!-- recent-tickets:start -->
-| 완료 | 작업 | PR |
-|---|---|---|
-| 2026-12-03 | [posting-provider: gRPC proto 사본 제거 — po…](https://github.com/jyoliar-lab/ops-workflow/issues/35) | [jyoliar-k8s#82](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/82) |
-| 2026-12-03 | [review-crawler: gRPC proto 사본 제거 — revi…](https://github.com/jyoliar-lab/ops-workflow/issues/37) | [jyoliar-k8s#81](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/81) |
-| 2026-12-03 | [posting-skillscanner: gRPC proto 사본 제거…](https://github.com/jyoliar-lab/ops-workflow/issues/36) | [careerhub-posting-skillscanner#1](https://github.com/jyoliar-careerhub/careerhub-posting-skillscanner/pull/1)<br>[jyoliar-k8s#80](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/80) |
+| 완료 | 작업 | PR | 결정 기록 |
+|---|---|---|---|
+| 2026-12-03 | [posting-provider: gRPC proto 사본 제거 — po…](https://github.com/jyoliar-lab/ops-workflow/issues/35) | [jyoliar-k8s#82](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/82) | [ADR-0020](https://github.com/jyoliar-lab/ops-workflow/blob/96b9a6f76c27bda5b29996a055fada0e33032d5d/docs/careerhub/adr/adr-0020-contract-source-in-provider-repo.md)<br><sub>상위: [ADR-0019](https://github.com/jyoliar-lab/ops-workflow/blob/96b9a6f76c27bda5b29996a055fada0e33032d5d/docs/careerhub/adr/adr-0019-publish-contract-agreement-before-implementation.md)</sub> |
+| 2026-12-03 | [review-crawler: gRPC proto 사본 제거 — revi…](https://github.com/jyoliar-lab/ops-workflow/issues/37) | [jyoliar-k8s#81](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/81) | [ADR-0020](https://github.com/jyoliar-lab/ops-workflow/blob/96b9a6f76c27bda5b29996a055fada0e33032d5d/docs/careerhub/adr/adr-0020-contract-source-in-provider-repo.md)<br><sub>상위: [ADR-0019](https://github.com/jyoliar-lab/ops-workflow/blob/96b9a6f76c27bda5b29996a055fada0e33032d5d/docs/careerhub/adr/adr-0019-publish-contract-agreement-before-implementation.md)</sub> |
+| 2026-12-03 | [posting-skillscanner: gRPC proto 사본 제거…](https://github.com/jyoliar-lab/ops-workflow/issues/36) | [careerhub-posting-skillscanner#1](https://github.com/jyoliar-careerhub/careerhub-posting-skillscanner/pull/1)<br>[jyoliar-k8s#80](https://github.com/jyoliar-careerhub/jyoliar-k8s/pull/80) | [ADR-0020](https://github.com/jyoliar-lab/ops-workflow/blob/96b9a6f76c27bda5b29996a055fada0e33032d5d/docs/careerhub/adr/adr-0020-contract-source-in-provider-repo.md)<br><sub>상위: [ADR-0019](https://github.com/jyoliar-lab/ops-workflow/blob/96b9a6f76c27bda5b29996a055fada0e33032d5d/docs/careerhub/adr/adr-0019-publish-contract-agreement-before-implementation.md)</sub> |
 <!-- recent-tickets:end -->
 
 전체 현황은 [GitHub Projects](https://github.com/orgs/jyoliar-lab/projects/1/views/3)에서 볼 수 있습니다.

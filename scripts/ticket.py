@@ -15,6 +15,7 @@ class Ticket:
     number: int
     title: str
     url: str
+    body: str
     type_name: str | None
     state_reason: str | None
     labels: frozenset[str]
@@ -29,6 +30,7 @@ class Ticket:
             number=raw["number"],
             title=raw["title"],
             url=raw["html_url"],
+            body=raw.get("body") or "",
             type_name=issue_type["name"] if issue_type else None,
             state_reason=raw.get("state_reason"),
             labels=frozenset(label["name"] for label in raw["labels"]),
