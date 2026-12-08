@@ -111,31 +111,26 @@ def listed_pull_requests(
         page += 1
 
 
-def grounding_adrs(ticket: Ticket, token: str | None) -> tuple[list[Adr], list[Adr]]:
-    """티켓의 근거 ADR을 (가까운 것, 그 위의 것)으로 나눠 돌려준다.
+def grounding_adrs(ticket: Ticket, token: str | None) -> list[Adr]:
+    """티켓의 근거 ADR. 티켓 본문에 없으면 부모를 타고 올라가 처음 만나는 것을 쓴다.
 
-    티켓 본문부터 부모를 타고 끝까지 올라간다. 처음 만나는 '근거 ADR' 절의 것이 가까운 것이고,
-    그보다 위 조상들의 것 가운데 앞에서 나오지 않은 것이 그 위의 것이다.
-    조상은 여러 결정을 묶고 자손은 그중 일부만 좁혀 다므로, 둘을 섞으면 이 작업의 근거가 흐려진다.
+    가장 가까운 것에서 멈춘다. 더 위 조상의 ADR은 적지 않는다 — 조상은 여러 결정을 묶으므로
+    그 ADR이 이 작업의 근거라는 보장이 없고, 티켓의 위아래를 ADR의 위아래로 읽히게 한다.
+    어디에도 없으면 빈 목록이다.
     """
-    nearest: list[Adr] = adrs_in(ticket.body)
-    upper: list[Adr] = []
-    seen: set[str] = {adr.id for adr in nearest}
+    found: list[Adr] = adrs_in(ticket.body)
     number: int = ticket.number
     for _ in range(MAX_ANCESTORS):
+        if found:
+            break
         parent: dict[str, Any] | None = get_json(
             f"/repos/{TICKET_REPO}/issues/{number}/parent", token, missing_ok=True
         )
         if parent is None:
             break  # 최상위 티켓
-        fresh: list[Adr] = [adr for adr in adrs_in(parent.get("body") or "") if adr.id not in seen]
-        seen.update(adr.id for adr in fresh)
-        if nearest:
-            upper.extend(fresh)
-        else:
-            nearest = fresh
+        found = adrs_in(parent.get("body") or "")
         number = parent["number"]
-    return nearest, upper
+    return found
 
 
 def cell(text: str) -> str:
@@ -147,23 +142,15 @@ def shorten(title: str, title_max: int) -> str:
     return title if len(title) <= title_max else title[: title_max - 1].rstrip() + "…"
 
 
-def decision_cell(nearest: list[Adr], upper: list[Adr]) -> str:
-    """가까운 ADR은 보통 크기로, 그 위의 ADR은 아랫줄에 작게 적는다."""
-    text: str = ", ".join(f"[{adr.id}]({adr.url})" for adr in nearest)
-    if upper:
-        text += "<br><sub>상위: " + ", ".join(f"[{adr.id}]({adr.url})" for adr in upper) + "</sub>"
-    return text
-
-
 def render(
-    rows: list[tuple[Ticket, tuple[list[Adr], list[Adr]], list[PullRequest]]], title_max: int
+    rows: list[tuple[Ticket, list[Adr], list[PullRequest]]], title_max: int
 ) -> str:
     lines: list[str] = ["| 완료 | 작업 | PR | 결정 기록 |", "|---|---|---|---|"]
     for ticket, adrs, pulls in rows:
         closed: str = ticket.closed_at.astimezone(KST).strftime("%Y-%m-%d")
         work: str = f"[{cell(shorten(ticket.title, title_max))}]({ticket.url})"
         prs: str = "<br>".join(f"[{pull.label}]({pull.url})" for pull in pulls)
-        decisions: str = decision_cell(*adrs)
+        decisions: str = "<br>".join(f"[{adr.id}]({adr.url})" for adr in adrs)
         lines.append(f"| {closed} | {work} | {prs} | {decisions} |")
     return "\n".join(lines)
 

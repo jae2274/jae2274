@@ -60,7 +60,7 @@ def main() -> None:
     title_max: int = int_from_env(
         "RECENT_TICKETS_TITLE_MAX", DEFAULT_TITLE_MAX, MIN_TITLE_MAX, MAX_TITLE_MAX
     )
-    rows: list[tuple[Ticket, tuple[list[Adr], list[Adr]], list[PullRequest]]] = [
+    rows: list[tuple[Ticket, list[Adr], list[PullRequest]]] = [
         (ticket, grounding_adrs(ticket, token), listed_pull_requests(ticket, token, args.include_private))
         for ticket in recent_tickets(token, limit)
     ]
